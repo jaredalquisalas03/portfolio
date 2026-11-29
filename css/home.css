@@ -62,17 +62,25 @@ nav a.cta{min-height:40px;font-size:.85rem}}
 section{padding:72px 0 0;scroll-margin-top:72px}
 .sec-sub{color:var(--mute);font-size:.88rem;margin:10px 0 24px}
 /* work rows */
-.rows{display:flex;flex-direction:column;gap:12px}
-.row{display:grid;grid-template-columns:1fr;gap:14px;border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.rows{display:flex;flex-direction:column;gap:14px}
+.row{display:grid;grid-template-columns:1fr;gap:16px;border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.thumb{display:block;border-radius:10px;overflow:hidden;background:var(--panel);aspect-ratio:16/9}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
 .row small{display:block;font-size:.75rem;color:var(--mute);margin-bottom:2px}
+.top{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
 .row h3{font-size:1.2rem;font-weight:700}
 .row h3 a{color:inherit;text-decoration:none}
 .row h3 a:hover{color:var(--blue)}
+.tag{font-size:.72rem;font-weight:500;color:var(--blue);background:var(--blue-l);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.cols{display:grid;grid-template-columns:1fr;gap:12px}
 .row p{font-size:.9rem;line-height:1.45}
-.row .proof a{white-space:nowrap;font-size:.9rem;text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
-.row .proof a:hover{text-decoration:underline}
-.row .res{color:var(--mute)}
-@media(min-width:768px){.row{grid-template-columns:1.1fr 1.1fr 1.4fr 1.1fr;gap:20px;align-items:start;padding:20px 22px}}
+.proof{margin-top:10px}
+.proof a{font-size:.9rem;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+.proof a:hover{text-decoration:underline}
+@media(min-width:768px){.row{grid-template-columns:150px 1fr;padding:18px;gap:20px}
+.thumb{aspect-ratio:4/3;align-self:start}
+.cols{grid-template-columns:1fr 1fr 1fr;gap:18px}
+.proof{margin-top:4px}.proof a{min-height:32px}}
 /* about */
 .about{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;justify-items:start}
 .avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;background:var(--panel)}

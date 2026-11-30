@@ -129,6 +129,11 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:.82rem;text-align:center}
 .guard-h{font-size:1.05rem!important;margin-bottom:16px;grid-column:1/-1}
 .guard span{color:#334155!important}
 .hero{padding-bottom:0}
+.hero .kicker{font-size:.95rem}
+.hero h1{font-size:clamp(2.6rem,8.5vw,4.6rem);line-height:1.05;max-width:12em}
+.hero h1 .ph{white-space:nowrap}
+.hero h1 .hl{color:#ea580c}
+.hero .sub{font-size:clamp(1.15rem,2.6vw,1.35rem)}
 section{padding-top:56px}
 .shield{border-radius:8px;padding:3px 8px}
 .guard-h{margin-bottom:0!important}

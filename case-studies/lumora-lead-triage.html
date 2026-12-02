@@ -22,6 +22,32 @@
   </figure>
   <p>A GHL workflow posts each form submission to Make. Gemini returns a score, band, reason, next step and flag as JSON. The Router sends score 4 to 5 or flag unclear to Discord. Everything else stays in the Sheet for nurture.</p>
 
+  <h2>Proof</h2>
+  <h3>1. The live Make scenario</h3>
+  <p>Webhook, Gemini, Google Sheets, Router and HTTP (Discord). The Resume handler catches AI errors. The Router has two routes: &ldquo;Hot or unclear&rdquo; to Discord, and a second route for everything else.</p>
+  <figure>
+    <div class="shot">
+      <img width="1823" height="697" class="zoomable" src="../assets/img/lumora/triage-make-scenario.png" alt="Make scenario Lumora | AI Lead Triage, active: Webhook, Google Gemini AI, Google Sheets Add a Row, Router with a Hot or unclear route to an HTTP module, and a Resume handler" loading="lazy">
+    </div>
+    <figcaption>Make scenario, set to run immediately as data arrives.</figcaption>
+  </figure>
+  <h3>2. Alerts in Discord</h3>
+  <p>Test leads 1, 6, 7, 8, 9 and 10 in #hot-leads. Each alert shows score, flag, service, reason and next step. Lead 10 (empty) alerted here because this was the run before the fix; after it, the lead got flag none.</p>
+  <figure>
+    <div class="shot">
+      <img width="1823" height="819" class="zoomable" src="../assets/img/lumora/triage-discord-alerts.png" alt="Discord #hot-leads with alerts for Test Lead One (5/5 hot), Test Lead Six (3/5 flag unclear, pregnancy), Seven (refund), Eight (asks for a person), Nine (5/5) and an empty lead (flag unclear)" loading="lazy">
+    </div>
+    <figcaption>Discord #hot-leads, December 2, 2026. Test contacts only.</figcaption>
+  </figure>
+  <h3>3. Every lead logged in the Sheet</h3>
+  <p>Each row holds the score, band, reason, next step and flag. Rows 12 to 14 are the re-runs after the prompt fixes: Test Lead Three now scores 3 (warm) and the empty lead gets flag none.</p>
+  <figure>
+    <div class="shot">
+      <img width="1762" height="843" class="zoomable" src="../assets/img/lumora/triage-sheet-log.png" alt="Google Sheet Lead Triage Log with columns Timestamp, Name, Email, Service, Budget, Timeline, Message, Score, Band, Reason, Next Step and Flag for the test leads" loading="lazy">
+    </div>
+    <figcaption>Lead Triage Log. All emails are example.com test addresses.</figcaption>
+  </figure>
+
   <h2>AI limits and human handover</h2>
   <div class="callout"><p><strong>Hard limits:</strong> The AI only scores. It never replies to or messages the lead, gives medical advice, quotes prices or results, books or changes appointments, or edits records.</p></div>
   <div class="table-wrap">

@@ -16,7 +16,7 @@
   <p>One Make scenario scores each lead in 1 to 2 seconds. It logs the lead before any routing, so no lead is lost even when the AI fails.</p>
   <figure>
     <div class="shot">
-      <img width="701" height="455" class="zoomable" src="../assets/img/lumora/triage-scenario.png" alt="Flow: GHL form to Make webhook to Gemini scores to Add Sheet row to GHL contact update and tag. On AI error, a Resume handler sets score 0, band error, flag unclear and continues. A Router sends score 4 to 5 or unclear to a Discord lead alert, then owner calls in 15 minutes. Score 1 to 3 with flag none goes to nurture, Sheet only." loading="lazy">
+      <img width="701" height="410" class="zoomable" src="../assets/img/lumora/triage-scenario.png" alt="Flow: GHL form to Make webhook to Gemini scores to Add Sheet row to GHL contact update and tag. On AI error, a Resume handler sets score 0, band error, flag unclear and continues. A Router sends score 4 to 5 or unclear to a Discord lead alert, then owner calls in 15 minutes. Score 1 to 3 with flag none goes to nurture, Sheet only." loading="lazy">
     </div>
     <figcaption>Lumora | AI Lead Triage scenario. 7 modules, Resume handlers, 2 routes.</figcaption>
   </figure>
@@ -49,12 +49,13 @@
     <figcaption>Lead Triage Log. All emails are example.com test addresses.</figcaption>
   </figure>
   <h3>4. The score lands on the GHL contact</h3>
-  <p>Test Lead One in GoHighLevel after a run. The contact source is the Lumora form, and the <code>lum-form-lead</code> tag is on the record. The tag also enrolls unbooked leads in LUM 08.</p>
-  <figure class="fig-narrow">
+  <p>Test Lead One in GoHighLevel after a run. The <code>lum-form-lead</code> tag is on the record, and the LUM fields hold score 5, temperature Hot, channel Web Form and the AI summary. The tag also enrolls unbooked leads in LUM 08.</p>
+  <figure>
     <div class="shot">
       <img width="550" height="823" class="zoomable" src="../assets/img/lumora/triage-ghl-contact.png" alt="GoHighLevel contact record for Test Lead One with the tag lum-form-lead and contact source Lumora | Lead Intake" loading="lazy">
+      <img width="501" height="540" class="zoomable" src="../assets/img/lumora/triage-ghl-fields.png" alt="GoHighLevel custom fields for Test Lead One: LUM Lead Score 5, LUM Lead Temperature Hot, LUM Lead Channel Web Form, and an AI triage summary in LUM Chat Summary" loading="lazy">
     </div>
-    <figcaption>GHL contact for a test lead. Example.com email, test phone number.</figcaption>
+    <figcaption>GHL contact for a test lead: tag and source on the left, LUM score fields on the right. Example.com email, test phone number.</figcaption>
   </figure>
 
   <h2>AI limits and human handover</h2>

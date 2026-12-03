@@ -4,8 +4,8 @@
 <nav aria-label="Main"><button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu">Menu</button>
 <ul id="menu"><li><a href="../index.html#work">Work</a></li><li><a href="../Jared_Alquisalas_Resume.pdf" download>Resume (PDF)</a></li><li><a class="cta" href="https://api.leadconnectorhq.com/widget/bookings/discovery-call-booking-jared" target="_blank" rel="noopener">Book a call</a></li></ul></nav></div></header>
 <main id="main"><section class="hero"><div class="wrap"><p><a href="../index.html#work">Back to work</a></p><h1>Lumora: AI Lead Triage</h1>
-<p class="lead">An AI scoring step for new form leads. Each lead is scored in 1 to 2 seconds. Only hot or unclear leads reach a human. The AI scores; a named person acts.</p><dl class="meta"><dt>Client type</dt><dd>Med spas and clinics whose front desk triages web inquiries by hand</dd><dt>Project type</dt><dd>Self-initiated practice build. Lumora is a fictional med spa. Every lead is a test contact. Not live client work.</dd><dt>Built</dt><dd>GHL form and workflow, Make scenario (webhook, Gemini scoring, Google Sheet log, Router, Resume handler), Discord alerts</dd><dt>My role</dt><dd>Requirements, scoring prompt, AI limits, handover rules, build, testing, fixes</dd><dt>Built on</dt><dd>Free plans only. Cost: $0.</dd><dt>Related</dt><dd><a href="lumora.html">Lumora Aesthetics: full system case study</a></dd></dl>
-<div class="results" aria-label="Key numbers"><div><b>10 / 10</b><span>test leads matched the expected result (target 9)</span></div><div><b>1&ndash;2 s</b><span>Make run time per lead</span></div><div><b>3&ndash;4</b><span>Make credits per run (target about 5)</span></div><p class="results-note">Measured in testing with test contacts, not a live client. 8 of 10 passed on the first run; 10 of 10 after two prompt fixes.</p></div>
+<p class="lead">An AI scoring step for new form leads. Each lead is scored in 1 to 2 seconds. Only hot or unclear leads reach a human. The AI scores; a named person acts.</p><dl class="meta"><dt>Client type</dt><dd>Med spas and clinics whose front desk triages web inquiries by hand</dd><dt>Project type</dt><dd>Self-initiated practice build. Lumora is a fictional med spa. Every lead is a test contact. Not live client work.</dd><dt>Built</dt><dd>GHL form and workflow, Make scenario (webhook, Gemini scoring, Google Sheet log, GHL contact write-back, Router, Resume handlers), Discord alerts</dd><dt>My role</dt><dd>Requirements, scoring prompt, AI limits, handover rules, build, testing, fixes</dd><dt>Built on</dt><dd>Free plans only. Cost: $0.</dd><dt>Related</dt><dd><a href="lumora.html">Lumora Aesthetics: full system case study</a></dd></dl>
+<div class="results" aria-label="Key numbers"><div><b>10 / 10</b><span>test leads matched the expected result (target 9)</span></div><div><b>1&ndash;2 s</b><span>Make run time per lead</span></div><div><b>5&ndash;6</b><span>Make credits per run (target about 5)</span></div><p class="results-note">Measured in testing with test contacts, not a live client. 8 of 10 passed on the first run; 10 of 10 after two prompt fixes.</p></div>
 </div></section>
 <section class="case"><div class="wrap">
   <h2>The problem</h2>
@@ -16,15 +16,16 @@
   <p>One Make scenario scores each lead in 1 to 2 seconds. It logs the lead before any routing, so no lead is lost even when the AI fails.</p>
   <figure>
     <div class="shot">
-      <img width="1360" height="840" class="zoomable" src="../assets/img/lumora/triage-scenario.png" alt="Flow: GHL form to Make webhook to Gemini scores to Add Sheet row. On AI error, a Resume handler sets score 0, band error, flag unclear and continues. A Router sends score 4 to 5 or unclear to a Discord lead alert, then owner calls in 15 minutes. Score 1 to 3 with flag none goes to nurture, Sheet only." loading="lazy">
+      <img width="1360" height="840" class="zoomable" src="../assets/img/lumora/triage-scenario.png" alt="Flow: GHL form to Make webhook to Gemini scores to Add Sheet row to GHL contact update and tag. On AI error, a Resume handler sets score 0, band error, flag unclear and continues. A Router sends score 4 to 5 or unclear to a Discord lead alert, then owner calls in 15 minutes. Score 1 to 3 with flag none goes to nurture, Sheet only." loading="lazy">
     </div>
-    <figcaption>Lumora | AI Lead Triage scenario. 5 modules, Resume handler, 2 routes.</figcaption>
+    <figcaption>Lumora | AI Lead Triage scenario. 7 modules, Resume handlers, 2 routes.</figcaption>
   </figure>
   <p>A GHL workflow posts each form submission to Make. Gemini returns a score, band, reason, next step and flag as JSON. The Router sends score 4 to 5 or flag unclear to Discord. Everything else stays in the Sheet for nurture.</p>
+  <p>Before routing, two GoHighLevel steps write the score, temperature, channel and an AI summary onto the GHL contact and add the tag <code>lum-form-lead</code>. Form leads then join the rest of the Lumora pipeline. That tag also enrolls unbooked form leads in the existing LUM 08 follow-up sequence: three emails over 7 days, then Cold.</p>
 
   <h2>Proof</h2>
   <h3>1. The live Make scenario</h3>
-  <p>Webhook, Gemini, Google Sheets, Router and HTTP (Discord). The Resume handler catches AI errors. The Router has two routes: &ldquo;Hot or unclear&rdquo; to Discord, and a second route for everything else.</p>
+  <p>Webhook, Gemini, Google Sheets, two GoHighLevel steps, Router and HTTP (Discord). Resume handlers catch AI and CRM errors. The Router has two routes: &ldquo;Hot or unclear&rdquo; to Discord, and a second route for everything else.</p>
   <figure>
     <div class="shot">
       <img width="1823" height="697" class="zoomable" src="../assets/img/lumora/triage-make-scenario.png" alt="Make scenario Lumora | AI Lead Triage, active: Webhook, Google Gemini AI, Google Sheets Add a Row, Router with a Hot or unclear route to an HTTP module, and a Resume handler" loading="lazy">
@@ -99,7 +100,7 @@
       <tbody>
         <tr><td>Scoring accuracy</td><td>9 of 10 match expected band</td><td>8 of 10 first pass, 10 of 10 after two prompt fixes</td></tr>
         <tr><td>Speed-to-alert on hot leads</td><td>Under 1 minute</td><td>Not timed end to end. GHL fired the webhook 2 s after submit; Make runs took 1 to 2 s</td></tr>
-        <tr><td>Credits per run</td><td>About 5</td><td>3 for a nurture lead, 4 for an alerted lead</td></tr>
+        <tr><td>Credits per run</td><td>About 5</td><td>5 for a nurture lead, 6 for an alerted lead (with GHL write-back)</td></tr>
         <tr><td>Manual triage time saved</td><td>3 to 5 hrs/week</td><td>Projection only, no live data</td></tr>
       </tbody>
     </table>
@@ -110,7 +111,9 @@
     <li><strong>Model capacity is a real failure mode.</strong> Gemini 3.8 Flash and 3.6 Flash both returned 503 &ldquo;high demand&rdquo; on build day. Gemini 3.5 Flash Lite ran cleanly. This made the error handler a requirement, not a nice-to-have.</li>
     <li><strong>JSON Output removes a module.</strong> With Gemini&rsquo;s response format set to JSON Output, Make parses the reply itself, so the planned Parse JSON step was dropped.</li>
     <li><strong>Resume can&rsquo;t fill free-form output.</strong> Make&rsquo;s Resume handler has no fields for Gemini&rsquo;s dynamic result, so each downstream mapping carries an <code>ifempty()</code> default instead: score 0, band error, flag unclear.</li>
+    <li><strong>Update Contact&rsquo;s Tags field can wipe tags.</strong> It can replace a contact&rsquo;s existing tags, so the tag is added with GHL&rsquo;s add-tags endpoint instead. Both GHL steps have a Resume handler, so a CRM error never blocks the alert.</li>
     <li><strong>The prompt must state every rule the doc assumes.</strong> The band mapping, the price-question rule and the empty-lead rule all lived in the plan but not the prompt until a test failed.</li>
+    <li><strong>Webhook URLs are secrets.</strong> Anyone holding the Discord URL can post to the alert channel, so it was rotated after being shared during the build. The portfolio blueprint strips both webhook URLs.</li>
     <li><strong>The form already filters some spam.</strong> GHL&rsquo;s Cloudflare check stopped the &ldquo;asdf&rdquo; lead before it reached the AI.</li>
   </ul>
 
@@ -125,6 +128,7 @@
         <tr><td>AI</td><td>Google Gemini 3.5 Flash Lite, JSON Output</td></tr>
         <tr><td>Log</td><td>Google Sheets, Lead Triage Log</td></tr>
         <tr><td>Alert</td><td>Discord webhook to #hot-leads</td></tr>
+        <tr><td>CRM write-back</td><td>Make GoHighLevel modules: Update a Contact (LUM score fields) + add-tags API call (lum-form-lead)</td></tr>
       </tbody>
     </table>
   </div>
@@ -134,6 +138,7 @@
     <li>Ready-to-book leads reach a person with a 15-minute call target, not the back of a queue.</li>
     <li>Medical questions, complaints and requests for a person always go to a human.</li>
     <li>Every lead is logged first, even when the AI is down.</li>
+    <li>Scored leads sit on the GHL contact, and unbooked ones enter the 3-email follow-up.</li>
     <li>Time saved (3 to 5 hrs/week) is a target. It is not measured.</li>
   </ul>
 

@@ -181,7 +181,7 @@ section{padding-top:56px}
 .cbody p{font-size:.92rem;color:#334155;margin-top:6px;line-height:1.45}
 .cbody em{display:block;font-style:normal;font-size:.8rem;color:var(--mute);margin-top:8px}
 .cbody .go{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-size:.9rem;font-weight:600}
-@media(min-width:768px){.cat{grid-template-columns:240px 1fr;gap:22px;padding:18px;align-items:center}.cbody .go{min-height:32px}}
+@media(min-width:768px){.cats{grid-template-columns:repeat(3,1fr);gap:16px}.cat{grid-template-columns:1fr;align-content:start;padding:16px}.cbody .go{min-height:32px}}
 /* category pages */
 .cat-hero{padding:32px 0 0}
 .cat-hero .back{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem;text-decoration:none}

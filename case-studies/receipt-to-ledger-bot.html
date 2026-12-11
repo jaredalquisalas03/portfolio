@@ -1,0 +1,142 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#ffffff"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../css/home.css"><link rel="stylesheet" href="../css/case.css"><title>Receipt-to-Ledger Bot | Jared</title><meta name="description" content="Make scenarios that read receipts with AI and log them to Google Sheets. Telegram intake, hard limits, human handover. Practice build, tested with test data."><meta property="og:type" content="article"><meta property="og:title" content="Receipt-to-Ledger Bot | Jared"><meta property="og:description" content="Make scenarios that read receipts with AI and log them to Google Sheets. Telegram intake, hard limits, human handover. Practice build, tested with test data."><meta property="og:url" content="https://jaredalquisalas03.github.io/portfolio/case-studies/receipt-to-ledger-bot.html"><meta property="og:image" content="https://jaredalquisalas03.github.io/portfolio/assets/img/og.png"><meta name="twitter:card" content="summary_large_image"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="logo" href="../index.html">Jared A.</a>
+<nav aria-label="Main"><button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu">Menu</button>
+<ul id="menu"><li><a href="../index.html#projects">Projects</a></li><li><a href="../Jared_Alquisalas_Resume.pdf" download>Resume (PDF)</a></li><li><a class="cta" href="https://api.leadconnectorhq.com/widget/bookings/discovery-call-booking-jared" target="_blank" rel="noopener">Book a call</a></li></ul></nav></div></header>
+<main id="main"><section class="hero"><div class="wrap"><p><a href="../work/make.html">Back to Make projects</a></p><h1>Receipt-to-Ledger Bot</h1>
+<p class="lead">Staff snap receipts. AI logs them. The owner gets the weekly picture. Two Make scenarios, built on free plans, with hard limits and named human handover.</p><dl class="meta"><dt>Client type</dt><dd>Small cafes and shops that log receipts by hand. &ldquo;Lantaw Cafe &amp; Bakeshop&rdquo; is a fictional business.</dd><dt>Project type</dt><dd>Self-initiated practice build. Owner, manager and bookkeeper roles are played by test Telegram accounts. Not client work.</dd><dt>Build window</dt><dd>Dec 8&ndash;11, 2026</dd><dt>My role</dt><dd>AI Automation Specialist: requirements, AI limits, rules, handover, build, testing</dd><dt>Stack</dt><dd>Make, OpenRouter free vision models, Google Sheets, Google Drive, Telegram</dd><dt>Built on</dt><dd>Free plans only. Tool budget: PHP 0.</dd></dl>
+<div class="results" aria-label="Key numbers"><div><b>2 / 2</b><span>Make scenarios built and live (Monday 8 AM schedule set)</span></div><div><b>PHP 9,402.70</b><span>T10 weekly total matched the Dashboard exactly</span></div><div><b>Target: 8 &rarr; &lt;1.5 hrs</b><span>Monthly encoding time. Assumed baseline, not measured.</span></div><p class="results-note">Tested with my own receipts and test accounts. Savings are targets, not results.</p></div>
+</div></section>
+<section class="case"><div class="wrap">
+  <div class="callout"><p><strong>Honesty note:</strong> Self-initiated practice build, not client work. Baselines are assumptions. Savings are targets, not results. Formal tests T1&ndash;T9 and the 20-receipt accuracy check are not done yet, so I claim no accuracy figure.</p></div>
+
+  <h2>The problem</h2>
+  <p>A small cafe owner sees food and supply costs once a month, about two weeks late. By then, overspend is already done.</p>
+  <ul>
+    <li><strong>Lost receipts.</strong> Paper receipts go in a shoebox. Some get lost or fade.</li>
+    <li><strong>Slow typing.</strong> A part-time bookkeeper types each one into Excel.</li>
+    <li><strong>Late error catching.</strong> Duplicates and typos are found only when totals look wrong.</li>
+  </ul>
+  <h3>Constraints</h3>
+  <ul>
+    <li><strong>PHP 0 tool budget.</strong> Free plans only.</li>
+    <li><strong>Non-technical staff.</strong> Input must be &ldquo;take a photo, send it.&rdquo;</li>
+    <li><strong>Owner approves anything unusual.</strong> No automatic decisions on money.</li>
+  </ul>
+
+  <h2>The solution</h2>
+  <p>Two Make scenarios. Scenario 1 runs once per receipt. Scenario 2 runs every Monday at 8 AM.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Step</th><th scope="col">What it does</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. Telegram intake</strong></td><td>Staff send a photo. Only allowed chat IDs pass. No replies to strangers.</td></tr>
+      <tr><td><strong>2. AI vision read</strong></td><td>OpenRouter free models return fixed JSON. Backup model and retries if the first fails.</td></tr>
+      <tr><td><strong>3. Rules check</strong></td><td>Duplicate key, over-limit, date and math checks.</td></tr>
+      <tr><td><strong>4. Sheets ledger</strong></td><td>Row added as Logged or Needs Review. Photo saved to Drive.</td></tr>
+      <tr><td><strong>5. Monday 8 AM</strong></td><td>AI writes a spend summary for the owner&rsquo;s group.</td></tr>
+    </tbody></table></div>
+  <p><strong>Scenario 1: Receipt Intake.</strong> Telegram &rarr; Drive &rarr; AI read &rarr; parse &rarr; duplicate check &rarr; router (Duplicate / Needs Review / Logged).</p>
+  <p><strong>Scenario 2: Weekly Summary.</strong> Reads only the Dashboard tab. Sheet formulas do the math. If the AI fails, the owner gets the raw totals instead.</p>
+
+  <h2>AI limits and handover</h2>
+  <div class="ai-grid">
+    <div class="ai-card"><h3>What the AI does (and only this)</h3><ul>
+      <li>Reads the receipt image into fixed JSON: supplier, date, number, items, totals, payment method.</li>
+      <li>Picks a category from a fixed list of 10.</li>
+      <li>Gives a confidence score from 0 to 1.</li>
+      <li>Explains weekly numbers the Sheet already calculated.</li></ul></div>
+    <div class="ai-card"><h3>Hard limits (enforced in Make)</h3><ul>
+      <li>No math for totals. Sheet formulas do it.</li>
+      <li>No edits to existing rows. Scenario 1 only adds rows.</li>
+      <li>No approving spend. The bot only logs.</li>
+      <li>No guessing a missing total. It goes to Needs Review.</li>
+      <li>No new categories. Unknown = Other + Needs Review.</li>
+      <li>No replies to strangers. Sender filter runs first.</li></ul></div>
+  </div>
+  <h3>Auto-flag rules: a row goes to Needs Review when</h3>
+  <ul>
+    <li>AI confidence is below 0.80</li>
+    <li>Total is missing, or above PHP 10,000</li>
+    <li>Date is in the future or older than 45 days</li>
+    <li>Line items miss the total by more than PHP 2</li>
+    <li>Image is not a receipt (<code>is_receipt = false</code>)</li>
+    <li>A duplicate key is found: no row is added and the sender is told</li>
+  </ul>
+  <h3>Human handover rules</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Trigger</th><th scope="col">Who</th><th scope="col">Channel</th><th scope="col">Expected action</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Needs Review row</strong></td><td>Owner (Carla)</td><td>Telegram group alert</td><td>Checks the photo via Drive link. Tells the bookkeeper to fix the row. Same day.</td></tr>
+      <tr><td><strong>Duplicate detected</strong></td><td>Sender (Mark)</td><td>Telegram reply</td><td>Confirms it was a resend. No row added.</td></tr>
+      <tr><td><strong>AI reply unreadable</strong></td><td>Owner (Carla)</td><td>Telegram group alert</td><td>Gets the sender&rsquo;s name and photo link: &ldquo;Please encode by hand.&rdquo;</td></tr>
+      <tr><td><strong>AI service down</strong></td><td>Owner (Carla)</td><td>Telegram group alert</td><td>5 retries, 3 min apart. If all fail, Carla gets the photo to encode by hand. <em>Built, untested.</em></td></tr>
+      <tr><td><strong>Summary AI fails</strong></td><td>Owner (Carla)</td><td>Telegram group</td><td>Gets raw totals from the Dashboard instead of the AI summary.</td></tr>
+      <tr><td><strong>Google Sheets down</strong></td><td>Builder (Jared)</td><td>Held in Make</td><td>Row write retried 3 times, 15 minutes apart. Then the builder checks the held run.</td></tr>
+      <tr><td><strong>Month close</strong></td><td>Bookkeeper (Joy)</td><td>Google Sheet</td><td>Clears every Needs Review row before closing the month.</td></tr>
+    </tbody></table></div>
+
+  <h2>Proof</h2>
+  <h3>Video walkthrough</h3>
+  <p>The two scenarios and the Sheet, shown working.</p>
+  <iframe src="https://www.youtube.com/embed/FQijoMqoe24" title="Receipt-to-Ledger Bot walkthrough" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <p style="margin-top:10px"><a href="https://youtu.be/FQijoMqoe24" target="_blank" rel="noopener">Watch on YouTube &rarr;</a></p>
+
+  <div class="proof-item"><h3>1. Scenario 1: Receipt Intake</h3>
+  <p>Telegram trigger, Drive upload, AI read, parse, duplicate check, and the router with its three paths.</p>
+  <figure class="fig-narrow"><div class="shot"><img class="zoomable" src="../assets/img/receipt-ledger/scenario-intake.png" alt="Make canvas of the Receipt Intake scenario with a router to Duplicate, Needs Review and Logged" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+  <div class="proof-item"><h3>2. A receipt sent in Telegram</h3>
+  <p>A test receipt photo, and the bot reply. Names and chat IDs are blurred.</p>
+  <figure class="fig-narrow"><div class="shot"><img class="zoomable" src="../assets/img/receipt-ledger/telegram-receipt.png" alt="Telegram chat with a receipt photo and the bot confirmation reply" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+  <div class="proof-item"><h3>3. The Ledger tab</h3>
+  <p>Rows marked Logged and Needs Review. The Drive link opens the original photo.</p>
+  <figure class="fig-narrow"><div class="shot"><img class="zoomable" src="../assets/img/receipt-ledger/ledger-sheet.png" alt="Google Sheet Ledger tab with rows marked Logged and Needs Review" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+  <div class="proof-item"><h3>4. A flagged receipt alert</h3>
+  <p>A low-confidence receipt goes to Needs Review and alerts the owner group.</p>
+  <figure class="fig-narrow"><div class="shot"><img class="zoomable" src="../assets/img/receipt-ledger/needs-review-alert.png" alt="Telegram group alert for a Needs Review receipt" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+  <div class="proof-item"><h3>5. The Dashboard tab</h3>
+  <p>Sheet formulas calculate the totals. The AI never does the math.</p>
+  <figure class="fig-narrow"><div class="shot"><img class="zoomable" src="../assets/img/receipt-ledger/dashboard-summary.png" alt="Google Sheet Dashboard tab with weekly totals by category" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+  <div class="proof-item"><h3>6. Scenario 2: Weekly Summary</h3>
+  <p>Runs Mondays at 8 AM. Reads the Dashboard tab only, with a raw-totals fallback if the AI fails.</p>
+  <figure class="fig-narrow"><div class="shot"><img class="zoomable" src="../assets/img/receipt-ledger/scenario-summary.png" alt="Make canvas of the Weekly Summary scenario" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+  <div class="proof-item"><h3>7. The weekly summary in the owner group</h3>
+  <p>About 40 words. The week total and the Other figure match the Dashboard.</p>
+  <figure class="fig-narrow"><div class="shot"><img class="zoomable" src="../assets/img/receipt-ledger/telegram-weekly-summary.png" alt="Telegram owner group message with a three-line weekly spend summary" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+
+  <h2>Results so far</h2>
+  <div class="callout"><p><strong>Honesty note:</strong> Tested with my own receipts and test accounts. Formal tests and the accuracy check are still pending, so no accuracy figure is claimed.</p></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Check</th><th scope="col">What happened</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+      <tr><td><strong>T10: Weekly summary</strong></td><td>Owner group got a 3-line, ~40-word summary. Week total and the &ldquo;Other&rdquo; figure (PHP 8,484.95) matched the Dashboard. Last line began &ldquo;Suggestion:&rdquo;. The 9 rows behind it were approved and re-dated by hand, so they don&rsquo;t count toward accuracy.</td><td>Pass</td></tr>
+      <tr><td><strong>Live receipts end to end</strong></td><td>Real photos went Telegram &rarr; AI &rarr; Sheets with no manual step. One printed receipt was read at 0.95 confidence (PHP 689.75, VAT 73.90).</td><td>Observed</td></tr>
+      <tr><td><strong>Flag rules on real data</strong></td><td>Old dates, missing totals and a 70%-confidence long receipt all landed in Needs Review, not in the totals. A coffee cup photo also stayed in review.</td><td>Observed</td></tr>
+      <tr><td><strong>T1&ndash;T9: Formal cases</strong></td><td>Help reply, stranger filter, clean receipt, duplicate, over-limit, blurry, non-receipt, GCash, wrong API key.</td><td>Pending</td></tr>
+      <tr><td><strong>20-receipt accuracy check</strong></td><td>Not done yet. No accuracy figure is claimed.</td><td>Pending</td></tr>
+    </tbody></table></div>
+  <p><strong>Targets (projections, not results):</strong> monthly encoding time from about 8 hours to under 1.5 hours, and weekly cost visibility every Monday instead of monthly. The baseline is assumed: 85 receipts &times; 5.5 min &asymp; 8 hrs a month. Projected saving: about 6.5 hrs a month.</p>
+
+  <h2>Lessons learned</h2>
+  <ol>
+    <li><strong>Free AI tiers go down. Design for it.</strong> Gemini&rsquo;s free tier returned 503 errors all evening on Dec 10. I moved to OpenRouter free models with a backup model and a 5-try, 3-minute retry. Trade-off: about 50 requests a day and about 30 seconds per receipt.</li>
+    <li><strong>Plan limits shape the build.</strong> Make Free allows 2 active scenarios, so I paused another practice scenario to run both. Its 1,000 credits a month fit roughly 80 receipts by the plan&rsquo;s projection. A real client above that needs a paid plan.</li>
+    <li><strong>Free vision models are weaker on long receipts.</strong> They missed dates on long slips. The date rule caught every one. Sending long receipts as a File, not a compressed photo, helps.</li>
+    <li><strong>Keep math out of the AI.</strong> Sheet formulas own the totals. The AI only explains them. So T10 matched to the centavo.</li>
+  </ol>
+
+  <h2>Next steps</h2>
+  <ul>
+    <li>Run T1&ndash;T9 and the 20-receipt accuracy check.</li>
+    <li>Test the new &ldquo;AI down&rdquo; alert in T9.</li>
+    <li>Re-check Make credits per receipt.</li>
+  </ul>
+
+  <h2>Skills shown</h2>
+  <ul>
+    <li>AI vision extraction to a strict JSON schema</li>
+    <li>Routers, duplicate checks, error handlers</li>
+    <li>Scheduled AI reporting with a no-AI fallback</li>
+  </ul>
+
+  <div class="btns"><a class="btn pri" href="https://api.leadconnectorhq.com/widget/bookings/discovery-call-booking-jared" target="_blank" rel="noopener">Book a 30-minute discovery call</a><a class="btn" href="../work/make.html">More Make projects</a></div>
+</div></section></main><footer><div class="wrap">Built by Jared on GitHub Pages.</div></footer><script src="../js/main.js"></script></body></html>

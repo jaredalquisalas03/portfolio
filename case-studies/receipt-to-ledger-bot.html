@@ -81,25 +81,25 @@
   <iframe src="https://www.youtube.com/embed/FQijoMqoe24" title="Receipt-to-Ledger Bot walkthrough" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
   <p style="margin-top:10px"><a href="https://youtu.be/FQijoMqoe24" target="_blank" rel="noopener">Watch on YouTube &rarr;</a></p>
 
-  <div class="proof-item"><h3>1. Scenario 1: Receipt Intake</h3>
+  <div class="proof-item"><h3>Scenario 1: Receipt Intake</h3>
   <p>Telegram trigger, Drive upload, AI read, parse, duplicate check, and the router with its three paths.</p>
   <figure class="fig-narrow"><div class="shot"><img class="zoomable" src="../assets/img/receipt-ledger/scenario-intake.png" alt="Make canvas of the Receipt Intake scenario with a router to Duplicate, Needs Review and Logged" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
-  <div class="proof-item"><h3>2. A receipt sent in Telegram</h3>
-  <p>A test receipt photo, and the bot reply. Names and chat IDs are blurred.</p>
+  <div class="proof-item"><h3>A receipt sent in Telegram</h3>
+  <p>Test receipt photos, and the bot reply: &ldquo;Got it. Saved, but flagged for Carla to check.&rdquo;</p>
   <figure class="fig-narrow"><div class="shot"><img class="zoomable" src="../assets/img/receipt-ledger/telegram-receipt.png" alt="Telegram chat with a receipt photo and the bot confirmation reply" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
-  <div class="proof-item"><h3>3. The Ledger tab</h3>
-  <p>Rows marked Logged and Needs Review. The Drive link opens the original photo.</p>
-  <figure class="fig-narrow"><div class="shot"><img class="zoomable" src="../assets/img/receipt-ledger/ledger-sheet.png" alt="Google Sheet Ledger tab with rows marked Logged and Needs Review" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
-  <div class="proof-item"><h3>4. A flagged receipt alert</h3>
-  <p>A low-confidence receipt goes to Needs Review and alerts the owner group.</p>
+  <div class="proof-item"><h3>The Expenses tab</h3>
+  <p>Rows marked Logged and Needs Review, each with a reason and a Drive link to the original photo.</p>
+  <figure class="fig-narrow"><div class="shot"><img class="zoomable" src="../assets/img/receipt-ledger/ledger-sheet.png" alt="Google Sheet Expenses tab with rows marked Logged and Needs Review" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+  <div class="proof-item"><h3>Flagged receipt alerts</h3>
+  <p>Receipts with a missing date or an old date go to Needs Review. The owner group gets the reason and the Drive link.</p>
   <figure class="fig-narrow"><div class="shot"><img class="zoomable" src="../assets/img/receipt-ledger/needs-review-alert.png" alt="Telegram group alert for a Needs Review receipt" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
-  <div class="proof-item"><h3>5. The Dashboard tab</h3>
+  <div class="proof-item"><h3>The Dashboard tab</h3>
   <p>Sheet formulas calculate the totals. The AI never does the math.</p>
   <figure class="fig-narrow"><div class="shot"><img class="zoomable" src="../assets/img/receipt-ledger/dashboard-summary.png" alt="Google Sheet Dashboard tab with weekly totals by category" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
-  <div class="proof-item"><h3>6. Scenario 2: Weekly Summary</h3>
+  <div class="proof-item"><h3>Scenario 2: Weekly Summary</h3>
   <p>Runs Mondays at 8 AM. Reads the Dashboard tab only, with a raw-totals fallback if the AI fails.</p>
   <figure class="fig-narrow"><div class="shot"><img class="zoomable" src="../assets/img/receipt-ledger/scenario-summary.png" alt="Make canvas of the Weekly Summary scenario" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
-  <div class="proof-item"><h3>7. The weekly summary in the owner group</h3>
+  <div class="proof-item"><h3>The weekly summary in the owner group</h3>
   <p>About 40 words. The week total and the Other figure match the Dashboard.</p>
   <figure class="fig-narrow"><div class="shot"><img class="zoomable" src="../assets/img/receipt-ledger/telegram-weekly-summary.png" alt="Telegram owner group message with a three-line weekly spend summary" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
 

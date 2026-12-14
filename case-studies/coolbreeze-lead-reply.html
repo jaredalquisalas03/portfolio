@@ -37,7 +37,7 @@
   <div class="table-wrap"><table>
     <thead><tr><th scope="col">Step</th><th scope="col">Rule</th></tr></thead>
     <tbody>
-      <tr><td><strong>Form</strong></td><td>Name, email and message are required. Phone is optional. Service is a dropdown: Cleaning, Repair or Installation. Bot filtering is on.</td></tr>
+      <tr><td><strong>Form</strong></td><td>Name, email, message and consent are required. Phone is optional. Service is a dropdown: Cleaning, Repair or Installation. Bot filtering is on.</td></tr>
       <tr><td><strong>Spam filter</strong></td><td>The message must be longer than 9 characters and must not contain &ldquo;http&rdquo;.</td></tr>
       <tr><td><strong>Urgency</strong></td><td>The message contains &ldquo;urgent&rdquo;, &ldquo;leak&rdquo; or &ldquo;not cooling&rdquo;, in any capitals.</td></tr>
       <tr><td><strong>Cleaning reply</strong></td><td>Available cleaning dates will follow within one business day.</td></tr>
@@ -61,8 +61,8 @@
   <p>Form trigger, spam filter, Google Sheets save, and the two branches for replies and alerts.</p>
   <figure><div class="shot"><img class="zoomable" src="../assets/img/coolbreeze/workflow-canvas.png" alt="n8n canvas of the CoolBreeze lead reply workflow" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
   <div class="proof-item"><h3>The request form</h3>
-  <p>Name, email and message are required. Phone is optional. Service is a dropdown: Cleaning, Repair or Installation.</p>
-  <figure class="fig-narrow"><div class="shot"><img class="zoomable" src="../assets/img/coolbreeze/form.png" alt="CoolBreeze request form with the service dropdown open" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+  <p>Name, email, message and consent are required. Phone is optional. Service is a dropdown: Cleaning, Repair or Installation.</p>
+  <figure class="fig-narrow"><div class="shot"><img class="zoomable" src="../assets/img/coolbreeze/form.png" alt="CoolBreeze request form with the service dropdown and consent checkbox" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
   <div class="proof-item"><h3>The lead sheet</h3>
   <p>Each lead is saved with a status of New.</p>
   <figure><div class="shot"><img class="zoomable" src="../assets/img/coolbreeze/lead-sheet.png" alt="Google Sheet lead list with test leads marked New" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>

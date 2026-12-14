@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -15 800 450" font-family="Inter,Arial,sans-serif" role="img" aria-label="Flow: request form, spam filter, save lead in Google Sheets, then service replies and urgent or new lead alert">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
+<rect y="-15" width="800" height="450" fill="#f8fafc"/>
+<g fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#a)">
+<path d="M140 210H178"/><path d="M290 210H328"/><path d="M440 210H470V90H508"/><path d="M440 210H470V330H508"/>
+<path d="M640 90H678V50H700"/><path d="M640 90H700"/><path d="M640 90H678V130H700"/>
+<path d="M640 330H678V310H700"/><path d="M640 330H678V370H700"/>
+</g>
+<g font-size="14" text-anchor="middle" fill="#0f172a">
+<rect x="20" y="188" width="120" height="44" rx="10" fill="#fff" stroke="#0f172a" stroke-width="2"/><text x="80" y="215">Request form</text>
+<rect x="180" y="188" width="110" height="44" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/><text x="235" y="215">Spam filter</text>
+<rect x="330" y="188" width="110" height="44" rx="10" fill="#fff" stroke="#0f172a" stroke-width="2"/><text x="385" y="208">Save lead</text><text x="385" y="224" font-size="11" fill="#64748b">Google Sheets</text>
+<rect x="510" y="68" width="130" height="44" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/><text x="575" y="95">Which service?</text>
+<rect x="510" y="308" width="130" height="44" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/><text x="575" y="335">Urgent?</text>
+<rect x="700" y="30" width="90" height="40" rx="10" fill="#fff" stroke="#0f172a" stroke-width="2"/><text x="745" y="55" font-size="12">Cleaning</text>
+<rect x="700" y="70" width="90" height="40" rx="10" fill="#fff" stroke="#0f172a" stroke-width="2" transform="translate(0,0)"/><text x="745" y="95" font-size="12">Repair</text>
+<rect x="700" y="110" width="90" height="40" rx="10" fill="#fff" stroke="#0f172a" stroke-width="2"/><text x="745" y="135" font-size="12">Installation</text>
+<rect x="700" y="290" width="90" height="40" rx="10" fill="#fff" stroke="#0f172a" stroke-width="2"/><text x="745" y="307" font-size="11">URGENT</text><text x="745" y="322" font-size="11">alert</text>
+<rect x="700" y="350" width="90" height="40" rx="10" fill="#fff" stroke="#0f172a" stroke-width="2"/><text x="745" y="367" font-size="11">New lead</text><text x="745" y="382" font-size="11">alert</text>
+<text x="235" y="170" font-size="11" fill="#64748b">pass</text>
+<text x="700" y="20" font-size="11" fill="#64748b" text-anchor="end">email replies</text>
+<text x="700" y="280" font-size="11" fill="#64748b" text-anchor="end">Telegram alerts</text>
+</g>
+<text x="20" y="405" font-size="12" fill="#64748b">Separate workflow: any failed run, Error Trigger, Telegram message with the failed step and error.</text>
+</svg>

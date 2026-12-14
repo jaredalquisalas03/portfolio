@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#ffffff"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../css/home.css"><link rel="stylesheet" href="../css/case.css"><title>CoolBreeze Instant Lead Reply | Jared</title><meta name="description" content="Self-hosted n8n workflow: a request form that saves each lead, replies by email and alerts the owner on Telegram. Practice build, tested with test data."><meta property="og:type" content="article"><meta property="og:title" content="CoolBreeze Instant Lead Reply | Jared"><meta property="og:description" content="Self-hosted n8n workflow: a request form that saves each lead, replies by email and alerts the owner on Telegram. Practice build, tested with test data."><meta property="og:url" content="https://jaredalquisalas03.github.io/portfolio/case-studies/coolbreeze-lead-reply.html"><meta property="og:image" content="https://jaredalquisalas03.github.io/portfolio/assets/img/og.png"><meta name="twitter:card" content="summary_large_image"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="logo" href="../index.html">Jared A.</a>
+<nav aria-label="Main"><button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu">Menu</button>
+<ul id="menu"><li><a href="../index.html#projects">Projects</a></li><li><a href="../Jared_Alquisalas_Resume.pdf" download>Resume (PDF)</a></li><li><a class="cta" href="https://api.leadconnectorhq.com/widget/bookings/discovery-call-booking-jared" target="_blank" rel="noopener">Book a call</a></li></ul></nav></div></header>
+<main id="main"><section class="hero"><div class="wrap"><p><a href="../work/n8n.html">Back to n8n projects</a></p><h1>CoolBreeze Instant Lead Reply</h1>
+<p class="lead">A request form that saves each lead, replies by email and alerts the owner. Built in n8n with free tools.</p><dl class="meta"><dt>Client type</dt><dd>Small aircon service businesses. &ldquo;CoolBreeze Aircon Services&rdquo; is a fictional business.</dd><dt>Project type</dt><dd>Self-initiated practice build. All submissions were test data. Not client work.</dd><dt>Build window</dt><dd>December 2026</dd><dt>My role</dt><dd>AI Automation Specialist: flow design, rules, build, testing</dd><dt>Stack</dt><dd>n8n 2.50.9 (self-hosted with Docker on a Windows PC), Google Sheets, Gmail, Telegram bot</dd><dt>Built on</dt><dd>Free tools only</dd></dl>
+<div class="results" aria-label="Key numbers"><div><b>9 / 9</b><span>Test scenarios verified in n8n run history</span></div><div><b>5</b><span>Steps from one form: filter, save, reply, alert, error alert</span></div><div><b>2</b><span>Workflows: lead flow and error alert</span></div><p class="results-note">Test data only. This reports what the workflow does, not business results.</p></div>
+</div></section>
+<section class="case"><div class="wrap">
+  <div class="callout"><p><strong>Honesty note:</strong> Self-initiated practice build, not client work. CoolBreeze is made up. No business results are claimed.</p></div>
+
+  <h2>The problem</h2>
+  <p>Small service businesses get inquiries while the team is out on jobs. A slow reply gives the customer time to call someone else.</p>
+  <ul>
+    <li><strong>Slow replies.</strong> The customer contacts a competitor first.</li>
+    <li><strong>Lost leads.</strong> Leads kept in messages or memory are easy to lose.</li>
+    <li><strong>No priority.</strong> An urgent repair sits in the same queue as a price question.</li>
+  </ul>
+
+  <h2>The solution</h2>
+  <p>One form starts an automated flow.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Step</th><th scope="col">What it does</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. Spam filter</strong></td><td>Likely spam is stopped before anything is saved or sent.</td></tr>
+      <tr><td><strong>2. Save lead</strong></td><td>The lead is added to Google Sheets with a status of New.</td></tr>
+      <tr><td><strong>3. Customer reply</strong></td><td>Gmail sends a reply matched to the service chosen.</td></tr>
+      <tr><td><strong>4. Owner alert</strong></td><td>Telegram alert to the owner, marked URGENT for leaks or no cooling.</td></tr>
+      <tr><td><strong>5. Error alert</strong></td><td>A second workflow warns the owner if the first one fails.</td></tr>
+    </tbody></table></div>
+
+  <h2>How it works</h2>
+  <figure class="chart"><img src="../assets/img/coolbreeze/flow.svg" alt="Flow: request form, spam filter, save lead in Google Sheets, then service replies and urgent or new lead alert" width="800" height="450"><figcaption>Orange boxes are decisions. Replies and alerts branch separately after the lead is saved.</figcaption></figure>
+
+  <h3>Rules</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Step</th><th scope="col">Rule</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Form</strong></td><td>Name, email, message and consent are required. Phone is optional. Service is a dropdown. Bot filtering is on.</td></tr>
+      <tr><td><strong>Spam filter</strong></td><td>The message must be longer than 9 characters and must not contain &ldquo;http&rdquo;.</td></tr>
+      <tr><td><strong>Urgency</strong></td><td>The message contains &ldquo;urgent&rdquo;, &ldquo;leak&rdquo; or &ldquo;not cooling&rdquo;, in any capitals.</td></tr>
+      <tr><td><strong>Cleaning reply</strong></td><td>Available cleaning dates will follow within one business day.</td></tr>
+      <tr><td><strong>Repair reply</strong></td><td>Asks for the aircon brand and a photo of the unit.</td></tr>
+      <tr><td><strong>Installation reply</strong></td><td>Asks for the room size to suggest a unit.</td></tr>
+    </tbody></table></div>
+
+  <h2>Limits and handover</h2>
+  <p>This build uses fixed rules, not AI. Every email is a set template.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Trigger</th><th scope="col">Who</th><th scope="col">Channel</th><th scope="col">What happens</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Urgent wording</strong></td><td>Owner</td><td>Telegram</td><td>URGENT alert. The owner follows up by hand.</td></tr>
+      <tr><td><strong>Normal request</strong></td><td>Owner</td><td>Telegram</td><td>New lead alert.</td></tr>
+      <tr><td><strong>Workflow step fails</strong></td><td>Owner</td><td>Telegram</td><td>Message names the failed step and the error.</td></tr>
+      <tr><td><strong>Likely spam</strong></td><td>None</td><td>None</td><td>Blocked. Nothing saved, nothing sent.</td></tr>
+    </tbody></table></div>
+
+  <h2>Proof</h2>
+  <div class="proof-item"><h3>The workflow canvas</h3>
+  <p>Form trigger, spam filter, Google Sheets save, and the two branches for replies and alerts.</p>
+  <figure><div class="shot"><img class="zoomable" src="../assets/img/coolbreeze/workflow-canvas.png" alt="n8n canvas of the CoolBreeze lead reply workflow" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+  <div class="proof-item"><h3>The request form</h3>
+  <p>Name, email, message and consent are required. Phone is optional. Service is a dropdown.</p>
+  <figure class="fig-narrow"><div class="shot"><img class="zoomable" src="../assets/img/coolbreeze/form.png" alt="CoolBreeze request form with service dropdown and consent box" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+  <div class="proof-item"><h3>The lead sheet</h3>
+  <p>Each lead is saved with a status of New.</p>
+  <figure><div class="shot"><img class="zoomable" src="../assets/img/coolbreeze/lead-sheet.png" alt="Google Sheet lead list with test leads marked New" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+  <div class="proof-item"><h3>Customer reply email</h3>
+  <p>The email matches the service the customer chose.</p>
+  <figure class="fig-narrow"><div class="shot"><img class="zoomable" src="../assets/img/coolbreeze/reply-email.png" alt="Gmail reply sent to a test customer for a cleaning request" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+  <div class="proof-item"><h3>Telegram alerts</h3>
+  <p>A normal alert and an URGENT alert for leak or no cooling.</p>
+  <figure class="fig-narrow"><div class="shot"><img class="zoomable" src="../assets/img/coolbreeze/telegram-alerts.png" alt="Telegram chat with a new lead alert and an URGENT alert" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+  <div class="proof-item"><h3>Error alert</h3>
+  <p>A failing step sends the failed step and error to Telegram.</p>
+  <figure class="fig-narrow"><div class="shot"><img class="zoomable" src="../assets/img/coolbreeze/error-alert.png" alt="Telegram message showing a failed workflow step and its error" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+  <div class="proof-item"><h3>Run history</h3>
+  <p>Saved executions for the nine test scenarios.</p>
+  <figure><div class="shot"><img class="zoomable" src="../assets/img/coolbreeze/run-history.png" alt="n8n executions list showing successful test runs" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+
+  <h2>Testing</h2>
+  <p>Status as recorded in n8n&rsquo;s saved run history.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Scenario</th><th scope="col">Result</th></tr></thead>
+    <tbody><tr><td>Form submission saves a row in the lead sheet</td><td>Verified</td></tr><tr><td>Cleaning request gets the cleaning email</td><td>Verified</td></tr><tr><td>Normal request sends a Telegram alert</td><td>Verified</td></tr><tr><td>Published form runs from its live address</td><td>Verified</td></tr><tr><td>Message with a link is blocked</td><td>Verified</td></tr><tr><td>A failing step triggers the error alert</td><td>Verified</td></tr><tr><td>Installation request gets the installation email</td><td>Verified</td></tr><tr><td>Repair request gets the repair email</td><td>Verified</td></tr><tr><td>Urgent wording sends the URGENT alert</td><td>Verified</td></tr></tbody></table></div>
+
+  <h2>Skills shown</h2>
+  <ul>
+    <li>Form design and conditional routing</li>
+    <li>Data mapping between Google Sheets, Gmail and Telegram</li>
+    <li>Error handling with a separate error workflow</li>
+    <li>Testing and self-hosting n8n with Docker</li>
+  </ul>
+
+  <div class="btns"><a class="btn pri" href="https://api.leadconnectorhq.com/widget/bookings/discovery-call-booking-jared" target="_blank" rel="noopener">Book a 30-minute discovery call</a><a class="btn" href="../work/n8n.html">More n8n projects</a></div>
+</div></section></main><footer><div class="wrap">Built by Jared on GitHub Pages.</div></footer><script src="../js/main.js"></script></body></html>

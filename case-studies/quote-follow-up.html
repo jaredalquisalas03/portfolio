@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#ffffff"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../css/home.css"><link rel="stylesheet" href="../css/case.css"><style>@media(min-width:900px){.results{grid-template-columns:repeat(4,1fr)}}</style><title>Quote Follow-Up &amp; Revenue Leak Recovery | Jared</title><meta name="description" content="Self-hosted n8n system: captures sent quotes, checks replies, drafts three follow-ups and sends a weekly report on Telegram. Practice build, tested with test data."><meta property="og:type" content="article"><meta property="og:title" content="Quote Follow-Up &amp; Revenue Leak Recovery | Jared"><meta property="og:description" content="Self-hosted n8n system: captures sent quotes, checks replies, drafts three follow-ups and sends a weekly report on Telegram. Practice build, tested with test data."><meta property="og:url" content="https://jaredalquisalas03.github.io/portfolio/case-studies/quote-follow-up.html"><meta property="og:image" content="https://jaredalquisalas03.github.io/portfolio/assets/img/og.png"><meta name="twitter:card" content="summary_large_image"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="logo" href="../index.html">Jared A.</a>
+<nav aria-label="Main"><button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu">Menu</button>
+<ul id="menu"><li><a href="../index.html#projects">Projects</a></li><li><a href="../Jared_Alquisalas_Resume.pdf" download>Resume (PDF)</a></li><li><a class="cta" href="https://api.leadconnectorhq.com/widget/bookings/discovery-call-booking-jared" target="_blank" rel="noopener">Book a call</a></li></ul></nav></div></header>
+<main id="main"><section class="hero"><div class="wrap"><p><a href="../work/n8n.html">Back to n8n projects</a></p><h1>Quote Follow-Up &amp; Revenue Leak Recovery</h1>
+<p class="lead">Watches every quote a contractor sends, chases the quiet ones and flags the customers who reply. Built in n8n with free tools.</p><dl class="meta"><dt>Client type</dt><dd>Home-service contractors. &ldquo;CoolBreeze Air Conditioning &amp; Heating&rdquo; is a fictional business.</dd><dt>Project type</dt><dd>Self-initiated practice build. Tested with test customers and test quotes. Not client work.</dd><dt>Build window</dt><dd>December 2026</dd><dt>My role</dt><dd>AI Automation Specialist: system design, AI prompts, build, testing, fixes</dd><dt>Stack</dt><dd>n8n (self-hosted), Gmail, Google Sheets, Google Gemini, Telegram bot</dd><dt>Built on</dt><dd>Free tools only</dd></dl>
+<div class="results" aria-label="Key numbers"><div><b>4</b><span>Workflows, plus a shared error alert</span></div><div><b>3</b><span>Follow-ups per quote, then it stops</span></div><div><b>0</b><span>Emails sent without owner approval in default draft mode</span></div><div><b>$0</b><span>Software licence cost</span></div><p class="results-note">Test data only. This reports what the system does, not business results.</p></div>
+</div></section>
+<section class="case"><div class="wrap">
+  <div class="callout"><p><strong>Honesty note:</strong> Self-initiated practice build, not client work. CoolBreeze is made up. Customers and figures are test data. No revenue was recovered.</p></div>
+
+  <h2>The problem</h2>
+  <p>Home-service businesses win work by sending quotes. Many get no answer. The owner is out on jobs, so nobody asks again.</p>
+  <ul>
+    <li><strong>No system.</strong> Quotes sit in a sent-mail folder. Nobody knows which are still open.</li>
+    <li><strong>No timing.</strong> Follow-ups happen when the owner remembers, if at all.</li>
+    <li><strong>No visibility.</strong> The owner cannot say how much money sits in quotes with no reply.</li>
+    <li><strong>Risk of getting it wrong.</strong> A pushy message, or one sent after the customer replied, costs trust.</li>
+  </ul>
+
+  <h2>The solution</h2>
+  <p>The owner keeps sending quotes from Gmail. The automation does the rest.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Workflow</th><th scope="col">What it does</th></tr></thead>
+    <tbody><tr><td><strong>QFU 1: Capture quote</strong></td><td>Every 5 minutes. Reads labelled sent mail. Gemini pulls out customer, service and price. Adds a row to the sheet.</td></tr><tr><td><strong>QFU 2: Reply checker</strong></td><td>Every 2 hours. Finds customer replies. Gemini classifies intent and drafts a suggested response. Owner gets an alert.</td></tr><tr><td><strong>QFU 3: Follow-up sender</strong></td><td>Hourly on weekdays in the send window. Re-checks the thread, then writes a follow-up as a Gmail draft or sends it.</td></tr><tr><td><strong>QFU 4: Weekly report</strong></td><td>Mondays at 8:00. One Telegram message with quotes sent, open, replied, cold and money still silent.</td></tr><tr><td><strong>Error alert</strong></td><td>Shared workflow. Messages the owner on Telegram if any step fails.</td></tr></tbody></table></div>
+  <p style="margin-top:14px">One Google Sheet is the system of record. It has three tabs: Quotes (one row per quote), Events (audit log) and Config (follow-up timing and send hours). No database or paid CRM.</p>
+
+  <h2>How it works</h2>
+  <h3>Where AI is used</h3>
+  <p>Gemini does three jobs. Everything else is fixed rules.</p>
+  <ul>
+    <li><strong>Extract.</strong> Reads a quote email. Returns customer name, service and total price. Says whether it is really a quote.</li>
+    <li><strong>Classify.</strong> Reads a customer reply. Returns intent: interested, question, declined, later or other. Adds a one-line summary and a suggested response.</li>
+    <li><strong>Write.</strong> Writes a short follow-up that mentions the specific job. Step 1 is a friendly check-in. Step 2 adds something useful. Step 3 is a polite, no-pressure last note.</li>
+  </ul>
+
+  <h3>QFU 1: Capture quote</h3>
+  <p>The owner&rsquo;s Gmail filter labels sent mail with &ldquo;quote&rdquo;, &ldquo;estimate&rdquo; or &ldquo;proposal&rdquo; in the subject. QFU 1 reads that label and skips threads it has seen. Real quotes become a row. The first follow-up is scheduled for the next weekday send window. Non-quotes are logged once and never re-checked.</p>
+
+  <h3>QFU 2: Reply checker</h3>
+  <p>For each open quote it reads the Gmail thread. It looks for a customer message sent after the quote. It ignores the owner&rsquo;s own messages, out-of-office replies and bounces. On a reply, the status updates, the event is logged and follow-ups to that customer stop.</p>
+
+  <h3>QFU 3: Follow-up sender</h3>
+  <p>QFU 3 finds quotes whose follow-up is due. It checks the thread one last time so nobody is chased after replying. The Config tab sets the mode.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Mode</th><th scope="col">What happens</th></tr></thead>
+    <tbody><tr><td><strong>draft</strong> (default)</td><td>The follow-up is saved as a Gmail draft in the quote thread. The owner reviews and sends it.</td></tr><tr><td><strong>send</strong></td><td>The follow-up is sent inside the original thread, to the customer only.</td></tr></tbody></table></div>
+  <p style="margin-top:14px">After the third follow-up the quote is marked Cold and the automation stops.</p>
+
+  <h3>QFU 4: Weekly report</h3>
+  <p>Reads all quotes and totals the week. Sends one Telegram message: quotes sent and value, open, replied, won, lost and cold counts, money still silent, and money revived by follow-ups.</p>
+
+  <h2>Limits and handover</h2>
+  <p>Every AI agent here has hard limits. The owner decides anything that touches money or sends to a customer.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Safeguard</th><th scope="col">What it prevents</th></tr></thead>
+    <tbody><tr><td><strong>Draft mode by default</strong></td><td>Nothing reaches a customer until the owner reviews it. Auto-send is an explicit opt-in.</td></tr><tr><td><strong>Re-check before every follow-up</strong></td><td>Chasing a customer who already replied.</td></tr><tr><td><strong>Weekday send window</strong></td><td>Messages at night or on weekends. Hours are set in the Config tab.</td></tr><tr><td><strong>Hard limit of 3 follow-ups</strong></td><td>Becoming a nuisance. The last note tells the customer they can opt out.</td></tr><tr><td><strong>Prompt rules for the AI</strong></td><td>Gemini must never invent prices, discounts, deadlines or availability. No fake urgency. Price questions get &ldquo;I&rsquo;ll review and get back to you&rdquo;.</td></tr><tr><td><strong>De-duplication</strong></td><td>Capturing the same quote twice, or re-checking the same non-quote every run.</td></tr><tr><td><strong>Failure alerts</strong></td><td>Silent breakage, such as an expired Google sign-in.</td></tr><tr><td><strong>Audit log (Events tab)</strong></td><td>&ldquo;What did the automation do, and when?&rdquo;</td></tr></tbody></table></div>
+  <h3>Handover rules</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Trigger</th><th scope="col">Who</th><th scope="col">Channel</th><th scope="col">What happens</th></tr></thead>
+    <tbody><tr><td><strong>Customer replies</strong></td><td>Owner</td><td>Telegram</td><td>Alert with intent, one-line summary and suggested reply. Follow-ups stop.</td></tr><tr><td><strong>Customer asks about price</strong></td><td>Owner</td><td>Telegram</td><td>AI does not commit to a number. Owner decides.</td></tr><tr><td><strong>Follow-up ready (draft mode)</strong></td><td>Owner</td><td>Telegram + Gmail draft</td><td>Owner reviews and sends.</td></tr><tr><td><strong>Third follow-up done</strong></td><td>Owner</td><td>Telegram</td><td>Quote marked Cold. Automation stops.</td></tr><tr><td><strong>Workflow step fails</strong></td><td>Owner</td><td>Telegram</td><td>Message names the workflow, the step and links to the run.</td></tr></tbody></table></div>
+
+  <h2>Proof</h2>
+  <div class="proof-item"><h3>The quote sheet</h3>
+  <p>One row per quote with status, follow-up count and next follow-up time. Customer emails are test addresses.</p>
+  <figure><div class="shot"><img class="zoomable" src="../assets/img/quote-followup/quotes-sheet.png" alt="Google Sheet Quote Tracker with two test quotes, one Cold and one Replied" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+  <div class="proof-item"><h3>QFU 1 canvas</h3>
+  <p>Gmail, de-duplicate, Gemini extraction, quote check, sheet row, event log, Telegram alert.</p>
+  <figure><div class="shot"><img class="zoomable" src="../assets/img/quote-followup/qfu1-capture.png" alt="n8n canvas of the QFU 1 Capture Quote workflow" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+  <div class="proof-item"><h3>QFU 2 canvas</h3>
+  <p>Thread check, reply classification, sheet update and owner alert.</p>
+  <figure><div class="shot"><img class="zoomable" src="../assets/img/quote-followup/qfu2-reply-checker.png" alt="n8n canvas of the QFU 2 Reply Checker workflow" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+  <div class="proof-item"><h3>QFU 3 canvas</h3>
+  <p>Due check, reply re-check, Gemini follow-up, draft or send, log and alert.</p>
+  <figure><div class="shot"><img class="zoomable" src="../assets/img/quote-followup/qfu3-follow-up.png" alt="n8n canvas of the QFU 3 Follow-up Sender workflow" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+  <div class="proof-item"><h3>QFU 4 canvas</h3>
+  <p>Read all quotes, compute weekly stats, send the Telegram report.</p>
+  <figure><div class="shot"><img class="zoomable" src="../assets/img/quote-followup/qfu4-weekly-report.png" alt="n8n canvas of the QFU 4 Weekly Report workflow" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+  <div class="proof-item"><h3>The owner&rsquo;s Telegram chat</h3>
+  <p>A customer reply with a suggested response, a draft-ready notice, the weekly report, a deliberate test failure alert and follow-up notices.</p>
+  <figure class="fig-narrow"><div class="shot"><img class="zoomable" src="../assets/img/quote-followup/telegram-chat.png" alt="Telegram chat showing a reply alert, draft ready notice, weekly report, test failure alert and follow-up sent notices" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+  <div class="proof-item"><h3>Draft mode in action</h3>
+  <p>The follow-up waits as a draft inside the original quote thread, addressed to the customer.</p>
+  <figure><div class="shot"><img class="zoomable" src="../assets/img/quote-followup/gmail-draft.png" alt="Gmail thread with a follow-up draft below the original quote email" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+  
+  <h2>Testing</h2>
+  <p>Tested with real Gmail, Sheets, Gemini and Telegram connections. Two quotes were sent from the business mailbox to a second test address.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Test</th><th scope="col">Result</th></tr></thead>
+    <tbody><tr><td>Capture two real quote emails</td><td>Both extracted correctly: names, services, $1,250 and $5,800. Added to the sheet. A non-quote email was rejected.</td></tr><tr><td>Customer replies &ldquo;can you do $5,200?&rdquo;</td><td>Detected as a question. Status set to Replied. Owner alerted with a suggested reply that does not commit to a price.</td></tr><tr><td>Quote with no reply</td><td>Stayed open. Follow-up saved as a Gmail draft in the same thread.</td></tr><tr><td>Auto-send mode</td><td>Follow-up delivered inside the original thread, to the customer only, after two fixes below.</td></tr><tr><td>Weekly report</td><td>Totals matched the sheet: $7,050 across two quotes.</td></tr><tr><td>Deliberate failure</td><td>Error workflow sent a Telegram alert with the workflow, the failing step and a link to the run.</td></tr></tbody></table></div>
+
+  <h2>Problems found and fixed</h2>
+  <p>Testing on real accounts found issues that mock data would have missed. Each was fixed and retested.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">What went wrong</th><th scope="col">Fix</th></tr></thead>
+    <tbody><tr><td>Gmail trigger never picked up sent mail</td><td>Replaced with a 5-minute schedule that searches the labelled sent mail and de-duplicates by thread.</td></tr><tr><td>Gemini returned empty fields and the parser rejected them</td><td>Output schema now accepts nulls, so non-quotes pass cleanly.</td></tr><tr><td>Event log writes failed</td><td>The log tab was referenced in a form the sheet connector could not resolve. Switched to its numeric sheet id in all workflows.</td></tr><tr><td>A reply that arrived before the quote was logged could be missed</td><td>Replies are now measured from the quote email&rsquo;s own send time.</td></tr><tr><td>Auto-send also copied the owner on the customer&rsquo;s email</td><td>Gmail&rsquo;s Reply action addressed everyone on the thread. A plain Send broke threading. Final fix: send through the Gmail API with the thread id, to the customer only.</td></tr><tr><td>Non-quote emails were re-analysed every 5 minutes</td><td>They are now logged once and skipped.</td></tr><tr><td>A send hour of 0 was treated as &ldquo;not set&rdquo;</td><td>Config values are parsed explicitly with sensible defaults.</td></tr></tbody></table></div>
+
+  <h2>What this could be worth (illustrative)</h2>
+  <div class="callout"><p><strong>Example numbers, not measured results.</strong> The test used sample quotes. No real revenue was recovered.</p></div>
+  <p>Take a contractor who sends 20 quotes a month at an average of $3,000. If follow-ups turn one quote a month into a booked job, that is about $3,000 a month. That is $36,000 a year. The weekly report would show how much is still silent and how much follow-ups revived.</p>
+  <p><strong>KPIs to track in a real rollout:</strong> quote-to-reply rate, quotes revived per month, and dollars still silent each week.</p>
+
+  <h2>Limits and next steps</h2>
+  <ul>
+    <li><strong>Google sign-in.</strong> While the Google app is in &ldquo;Testing&rdquo; status, Gmail access expires every 7 days and must be reconnected. Publishing the app removes this. The error alert warns the owner.</li>
+    <li><strong>Auto-send is opt-in.</strong> Tested end to end. Draft mode is the recommended start until the owner trusts the wording.</li>
+    <li><strong>Marking deals Won</strong> is done by editing the sheet. A one-tap Telegram button would make revenue reporting automatic.</li>
+    <li><strong>Possible extensions.</strong> SMS follow-ups, a second channel for customers without email, and a dashboard on the sheet.</li>
+  </ul>
+
+  <h2>Skills shown</h2>
+  <ul>
+    <li>Multi-workflow system design with a shared sheet as the source of truth</li>
+    <li>AI extraction, classification and writing with structured output and hard prompt limits</li>
+    <li>Human-in-the-loop design: draft mode, handover alerts, audit log</li>
+    <li>Error handling, de-duplication and debugging on real accounts</li>
+  </ul>
+
+  <div class="btns"><a class="btn pri" href="https://api.leadconnectorhq.com/widget/bookings/discovery-call-booking-jared" target="_blank" rel="noopener">Book a 30-minute discovery call</a><a class="btn" href="../work/n8n.html">More n8n projects</a></div>
+</div></section></main><footer><div class="wrap">Built by Jared on GitHub Pages.</div></footer><script src="../js/main.js"></script></body></html>

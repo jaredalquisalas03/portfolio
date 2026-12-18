@@ -22,7 +22,7 @@ Plain HTML, CSS, and JS. No build step.
 - **Method steps:** `<div class="method">` in `index.html`.
 - **Guardrail wording:** `<div class="guard">`. Check it matches how your AI agents really behave.
 - **Work rows:** `<article class="row">` blocks. Each has a result line and a tag.
-- **Booking link:** search `discovery-call-booking-jared` in `index.html` and the case studies.
+- **Booking link:** search `calendar.app.google/6GQ6xeDoHoAtKWQbA` in `index.html` and the case studies.
 - **Email and LinkedIn:** the `.links` block in the CTA band.
 - **Resume:** replace `Jared_Alquisalas_Resume.pdf` in the root. Keep the name.
 

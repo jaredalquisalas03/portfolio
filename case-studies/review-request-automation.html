@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="theme-color" content="#ffffff"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../css/home.css"><link rel="stylesheet" href="../css/case.css"><style>@media(min-width:900px){.results{grid-template-columns:repeat(4,1fr)}}</style><title>Review Request Automation | Jared</title><meta name="description" content="Self-hosted n8n system: asks every customer for a review after a job, catches unhappy customers privately and sends a weekly report on Telegram. Practice build, tested with test data."><meta property="og:type" content="article"><meta property="og:title" content="Review Request Automation | Jared"><meta property="og:description" content="Self-hosted n8n system: asks every customer for a review after a job, catches unhappy customers privately and sends a weekly report on Telegram. Practice build, tested with test data."><meta property="og:url" content="https://jaredalquisalas03.github.io/portfolio/case-studies/review-request-automation.html"><meta property="og:image" content="https://jaredalquisalas03.github.io/portfolio/assets/img/og.png"><meta name="twitter:card" content="summary_large_image"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="logo" href="../index.html">Jared A.</a>
+<nav aria-label="Main"><button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu">Menu</button>
+<ul id="menu"><li><a href="../index.html#projects">Projects</a></li><li><a href="../Jared_Alquisalas_Resume.pdf" download>Resume (PDF)</a></li><li><a class="cta" href="https://calendar.app.google/6GQ6xeDoHoAtKWQbA" target="_blank" rel="noopener">Book a call</a></li></ul></nav></div></header>
+<main id="main"><section class="hero"><div class="wrap"><p><a href="../work/n8n.html">Back to n8n projects</a></p><h1>Review Request Automation</h1>
+<p class="lead">Asks every customer for a review after a job, catches unhappy customers privately before they post, and reports the results weekly. Built in n8n with free tools.</p><dl class="meta"><dt>Client type</dt><dd>Home-service contractors. &ldquo;CoolBreeze Air Conditioning &amp; Heating&rdquo; is a fictional business.</dd><dt>Project type</dt><dd>Self-initiated practice build. Tested with test customers and test jobs. Not client work.</dd><dt>Build window</dt><dd>December 2026</dd><dt>My role</dt><dd>AI Automation Specialist: system design, build, testing, fixes</dd><dt>Stack</dt><dd>n8n (self-hosted), Gmail, Google Sheets, Google Forms, Telegram bot</dd><dt>Built on</dt><dd>Free tools only</dd></dl>
+<div class="results" aria-label="Key numbers"><div><b>3</b><span>Workflows, plus a shared error alert</span></div><div><b>1</b><span>Reminder per customer, then it stops</span></div><div><b>0</b><span>Emails sent without owner approval in default draft mode</span></div><div><b>$0</b><span>Software licence cost</span></div><p class="results-note">Test data only. This reports what the system does, not business results.</p></div>
+</div></section>
+<section class="case"><div class="wrap">
+  <div class="callout"><p><strong>Honesty note:</strong> Self-initiated practice build, not client work. CoolBreeze is made up. Customers and figures are test data. No real reviews were generated.</p></div>
+
+  <h2>The problem</h2>
+  <p>For a local service business, Google reviews drive the next customer. But most happy customers never leave one. Nobody asks. Asking by hand is one more task for an owner who is already out on jobs, so it gets skipped.</p>
+  <ul>
+    <li><strong>Nobody asks.</strong> The job ends and everyone moves on.</li>
+    <li><strong>Bad experiences stay hidden.</strong> An unhappy customer who is not heard may post publicly instead of calling.</li>
+    <li><strong>No visibility.</strong> The owner cannot say how many requests went out or how many turned into reviews.</li>
+  </ul>
+
+  <h2>The solution</h2>
+  <p>The owner marks a job <strong>Done</strong> in a Google Sheet. The automation does the rest.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Workflow</th><th scope="col">What it does</th></tr></thead>
+    <tbody><tr><td><strong>RRA 1: Review request sender</strong></td><td>Hourly. Picks jobs marked Done once the delay has passed. Saves a plain-text request as a Gmail draft, or sends it in send mode. Sends one reminder, then stops.</td></tr><tr><td><strong>RRA 2: Feedback alert</strong></td><td>Every 15 minutes. Checks for new private feedback and messages the owner on Telegram. A rating of 3 or below is marked urgent.</td></tr><tr><td><strong>RRA 3: Weekly report</strong></td><td>Mondays at 8:00. One Telegram message with requests sent, jobs waiting, reviews marked received and private feedback totals.</td></tr><tr><td><strong>Error alert</strong></td><td>Shared workflow. Messages the owner on Telegram if any step fails.</td></tr></tbody></table></div>
+  <p style="margin-top:14px">One Google Sheet is the system of record. It has four tabs: Jobs (one row per job), Feedback (private form responses), Events (audit log) and Config (business name, send hours, delay, review links, draft or send mode). No database or paid CRM.</p>
+  <div class="proof-item"><h3>The Jobs tab</h3>
+  <p>One row per job with status, request time and reminder time. Demo data with test addresses.</p>
+  <figure><div class="shot"><img class="zoomable" src="../assets/img/review-request/jobs-sheet.jpg" alt="Google Sheet Review Tracker, Jobs tab, with five test jobs in different statuses" loading="lazy" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+
+  <h2>How it works</h2>
+  <p>Fixed rules only. This build uses no AI model.</p>
+
+  <h3>RRA 1: Review request sender</h3>
+  <p>Each hour it reads the Config and Jobs tabs and picks jobs that are due: status Done, and the configured delay (18 hours by default) has passed. It only acts inside the send window (weekdays, set hours), so customers never get messages at night. It writes a short plain-text email and saves it as a Gmail draft, or sends it if the owner has switched to <em>send</em> mode. The job row, the Events log and a Telegram note to the owner are updated. After 3 days, one reminder goes out to customers who have not been marked as reviewed. Then it stops.</p>
+  <div class="proof-item"><h3>RRA 1 canvas</h3>
+  <p>Config and jobs, due check, draft or send, update job, log event, notify owner.</p>
+  <figure><div class="shot"><img class="zoomable" src="../assets/img/review-request/rra1-canvas.jpg" alt="n8n canvas of the RRA 1 Review Request Sender workflow" loading="lazy" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+  <div class="chat-mock" aria-label="Demo request email">
+    <p class="mock-note"><strong>Subject: How did we do on your AC repair?</strong></p>
+    <p>Hi Dana,</p>
+    <p>Thanks for choosing CoolBreeze for your AC repair. I hope everything is working great.</p>
+    <p>If you have a minute, a quick Google review helps a small local business like ours: [review link]</p>
+    <p>And if anything wasn&rsquo;t right, please tell us privately here and I&rsquo;ll personally make it right: [private feedback link]</p>
+    <p>Mike, CoolBreeze Air Conditioning &amp; Heating</p>
+    <p class="mock-note">The request email (demo text). Every customer receives both links.</p>
+  </div>
+
+  <h3>RRA 2: Feedback alert</h3>
+  <p>The private feedback link opens a short Google Form: name, 1 to 5 rating, and what happened. Responses land in the Feedback tab. RRA 2 checks for new rows and messages the owner on Telegram. A rating of 3 or below is marked urgent, so the owner can call the customer the same day.</p>
+  <div class="proof-item"><h3>The private feedback form</h3>
+  <p>Three fields. The customer&rsquo;s answer goes to the owner, not to the public.</p>
+  <figure><div class="shot"><img class="zoomable" src="../assets/img/review-request/feedback-form.jpg" alt="Google Form titled CoolBreeze Private Feedback with name, rating and comments fields" loading="lazy" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+  <div class="proof-item"><h3>RRA 2 canvas</h3>
+  <p>Read feedback, keep the unalerted rows, alert the owner, mark as alerted.</p>
+  <figure><div class="shot"><img class="zoomable" src="../assets/img/review-request/rra2-canvas.jpg" alt="n8n canvas of the RRA 2 Feedback Alert workflow" loading="lazy" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+  <div class="proof-item"><h3>Responses in the Feedback tab</h3>
+  <p>Demo and test rows. The low rating was a test submission.</p>
+  <figure><div class="shot"><img class="zoomable" src="../assets/img/review-request/feedback-sheet.jpg" alt="Google Sheet Feedback tab with two test responses, both marked alerted" loading="lazy" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+
+  <h3>RRA 3: Weekly report</h3>
+  <p>One Telegram message: requests and reminders sent, jobs waiting, reviews marked received, private feedback count and average, and unhappy customers caught privately.</p>
+  <div class="proof-item"><h3>RRA 3 canvas</h3>
+  <p>Read jobs and feedback, build the report, send it on Telegram.</p>
+  <figure><div class="shot"><img class="zoomable" src="../assets/img/review-request/rra3-canvas.jpg" alt="n8n canvas of the RRA 3 Weekly Report workflow" loading="lazy" onerror="this.closest('.proof-item').hidden=true"></div></figure></div>
+
+  <h2>Limits and handover</h2>
+  <p>Nothing reaches a customer until the owner chooses to send. Unhappy customers go to a named person.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Safeguard</th><th scope="col">What it prevents</th></tr></thead>
+    <tbody><tr><td><strong>Draft mode by default</strong></td><td>Nothing reaches a customer until the owner reviews it. Sending is an explicit opt-in.</td></tr><tr><td><strong>Everyone gets both links</strong></td><td>Review gating. Google forbids filtering who may leave a review, so the private link is offered alongside it, not instead.</td></tr><tr><td><strong>Send window</strong></td><td>Messages at night or weekends. Hours and weekdays are set in the Config tab.</td></tr><tr><td><strong>One reminder, then stop</strong></td><td>Becoming a nuisance. Customers marked as reviewed are skipped.</td></tr><tr><td><strong>Failure alerts</strong></td><td>Silent breakage, such as an expired Google sign-in.</td></tr><tr><td><strong>Audit log (Events tab)</strong></td><td>&ldquo;What did the automation do, and when?&rdquo;</td></tr></tbody></table></div>
+
+  <h3>Handover rules</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Trigger</th><th scope="col">Who</th><th scope="col">Channel</th><th scope="col">What happens</th></tr></thead>
+    <tbody><tr><td><strong>Request ready (draft mode)</strong></td><td>Owner</td><td>Telegram + Gmail draft</td><td>Owner reviews and sends.</td></tr><tr><td><strong>Private feedback, rating 3 or below</strong></td><td>Owner</td><td>Telegram</td><td>Marked urgent. Owner calls the customer the same day.</td></tr><tr><td><strong>Any private feedback</strong></td><td>Owner</td><td>Telegram</td><td>Alert once, then marked as alerted.</td></tr><tr><td><strong>Workflow step fails</strong></td><td>Owner</td><td>Telegram</td><td>Message names the workflow and the failing step.</td></tr></tbody></table></div>
+
+  <h2>Testing</h2>
+  <p>An end-to-end run on real Gmail, Sheets, Forms and Telegram accounts, with test jobs and test submissions.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Test</th><th scope="col">Result</th></tr></thead>
+    <tbody><tr><td>Request for a completed job</td><td>Gmail draft created, job row updated, event logged, owner notified on Telegram.</td></tr><tr><td>Private feedback form submitted</td><td>Row appeared in the Feedback tab. A 2 out of 5 rating produced an urgent alert and was marked as alerted.</td></tr><tr><td>Weekly report</td><td>Totals matched the sheet, after the fix below.</td></tr></tbody></table></div>
+
+  <h2>Problems found and fixed</h2>
+  <p>Testing on real accounts found issues that mock data would have missed. Each was fixed and retested.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">What went wrong</th><th scope="col">Fix</th></tr></thead>
+    <tbody><tr><td>First test returned nothing</td><td>The send window also blocked weekends. Added a <code>weekdays_only</code> setting in Config.</td></tr><tr><td>Weekday setting ignored</td><td>Sheets returns FALSE as a boolean, which the code read as TRUE. Now compared explicitly.</td></tr><tr><td>Telegram &ldquo;chat not found&rdquo;</td><td>The owner chat id was still a placeholder. Filled in and re-tested.</td></tr><tr><td>Weekly report failed to send</td><td>Telegram read symbols such as underscores as formatting. Messages are now escaped, so customer comments with symbols can no longer break an alert. Fixed in all three workflows.</td></tr></tbody></table></div>
+
+  <h2>What this could be worth (illustrative)</h2>
+  <div class="callout"><p><strong>Example numbers, not measured results.</strong> The test used sample jobs, so no real reviews were generated.</p></div>
+  <p>A contractor finishing 30 jobs a month who asks every customer, instead of a handful, can reasonably expect more reviews over time. Even a few extra reviews a month strengthen local search presence. The weekly report shows how many requests went out and how many were marked received.</p>
+  <p><strong>KPIs to track in a real rollout:</strong> requests sent per month, reviews received per month, and unhappy customers reached privately.</p>
+
+  <h2>Limits and next steps</h2>
+  <ul>
+    <li><strong>Review link.</strong> The demo uses a placeholder. A real business supplies the link from its Google Business Profile.</li>
+    <li><strong>Reviews are marked by hand</strong> (<code>review_left</code>), since Google does not notify an automation.</li>
+    <li><strong>Google sign-in.</strong> While the Google app is in &ldquo;Testing&rdquo; status, access expires every 7 days until the app is published. The error alert warns the owner.</li>
+    <li><strong>Possible extensions.</strong> SMS requests, and a one-tap Telegram button to mark a review received.</li>
+  </ul>
+
+  <h2>Skills shown</h2>
+  <ul>
+    <li>Multi-workflow system design with a shared sheet as the source of truth</li>
+    <li>Human-in-the-loop design: draft mode, urgent handover alerts, audit log</li>
+    <li>Review-policy awareness: both links offered, no review gating</li>
+    <li>Error handling and debugging on real accounts</li>
+  </ul>
+
+  <div class="btns"><a class="btn pri" href="https://calendar.app.google/6GQ6xeDoHoAtKWQbA" target="_blank" rel="noopener">Book a 30-minute discovery call</a><a class="btn" href="../work/n8n.html">More n8n projects</a></div>
+</div></section></main><footer><div class="wrap">Built by Jared on GitHub Pages.</div></footer><script src="../js/main.js"></script></body></html>

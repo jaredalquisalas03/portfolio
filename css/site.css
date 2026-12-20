@@ -55,6 +55,14 @@ nav a.cta{min-height:42px}}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 @media(min-width:960px){.hero-top{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px}}
 
+/* social icons */
+.social{display:flex;gap:10px;margin-top:16px}
+.social a{display:grid;place-items:center;width:48px;height:48px;border:1.5px solid var(--ink);border-radius:50%;color:var(--ink);transition:background .15s,color .15s,border-color .15s}
+.social a:hover{color:#fff}
+.social .s-mail:hover{background:var(--ai);border-color:var(--ai)}
+.social .s-in:hover{background:#0A66C2;border-color:#0A66C2}
+.social .s-wa:hover{background:#1FA855;border-color:#1FA855}
+.links a svg{flex:none;margin-right:8px}
 /* byline + tools strip */
 .byline{display:flex;align-items:center;gap:14px;margin-bottom:clamp(20px,3vw,32px)}
 .byline img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1.5px solid var(--ink)}

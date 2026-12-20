@@ -55,6 +55,20 @@ nav a.cta{min-height:42px}}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 @media(min-width:960px){.hero-top{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px}}
 
+/* byline + tools strip */
+.byline{display:flex;align-items:center;gap:14px;margin-bottom:clamp(20px,3vw,32px)}
+.byline img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1.5px solid var(--ink)}
+.byline p{font-size:.9rem;color:var(--mute);line-height:1.3}
+.byline b{display:block;font:700 1.05rem var(--disp);color:var(--ink);letter-spacing:-.01em}
+.strip{display:flex;align-items:center;gap:20px;margin-top:clamp(28px,4vw,44px);padding:14px 22px;background:var(--paper);border:1.5px solid var(--ink);border-radius:20px}
+.strip>b{flex:none;font:700 1rem var(--disp);padding-right:20px;border-right:1.5px solid var(--rule);white-space:nowrap}
+.strip ul{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
+.strip ul::-webkit-scrollbar{display:none}
+.strip li{flex:none;display:flex;align-items:center;gap:8px;font-weight:600;font-size:.92rem}
+.strip img{width:22px;height:22px;object-fit:contain}
+@media(min-width:641px){.strip ul{flex-wrap:wrap;gap:8px 22px;overflow:visible}}
+@media(max-width:640px){.strip{flex-direction:column;align-items:flex-start;gap:10px}.strip>b{border:0;padding:0}.strip ul{width:100%}}
+
 /* handover demo canvas */
 .demo{margin-top:clamp(36px,5vw,64px);border:1.5px solid var(--ink);border-radius:22px;background:
   radial-gradient(circle,#B4BACB 1.2px,transparent 1.6px) 0 0/22px 22px,var(--ground);padding:clamp(18px,3vw,32px)}

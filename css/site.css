@@ -52,12 +52,11 @@ nav a.cta{min-height:42px}}
 .hero-top{display:grid;gap:28px;align-items:end}
 .hero h1{font-size:clamp(2.7rem,8.4vw,6.4rem);font-weight:800;line-height:.97;letter-spacing:-.028em;max-width:11ch}
 .hero-side p{color:var(--mute);font-size:1.12rem;max-width:36ch}
-.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;max-width:36rem}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 @media(min-width:960px){.hero-top{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px}}
 
 /* social icons */
-.hero-side .btns .btn{flex:1 1 0;min-width:0;padding:0 12px;white-space:nowrap}
-.social{display:flex;justify-content:space-between;gap:10px;margin-top:16px;max-width:36rem}
+.social{display:flex;gap:10px;margin-top:16px}
 .social a{display:grid;place-items:center;width:48px;height:48px;border:1.5px solid var(--ink);border-radius:50%;color:var(--ink);transition:background .15s,color .15s,border-color .15s}
 .social a:hover{color:#fff}
 .social .s-mail:hover{background:var(--ai);border-color:var(--ai)}

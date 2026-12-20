@@ -1,0 +1,57 @@
+/* Sub-page theme. Loads last on work/ and case-studies/ pages. Matches css/site.css (homepage). */
+:root{--bg:#EEF0F4;--ink:#13151C;--mute:#4A5061;--line:#C8CDD9;--panel:#E3E6EE;--blue:#5A3BF2;--blue-d:#4528CC;--blue-l:#E6E1FD;--dark:#13151C;
+--human:#FFB81C;--disp:"Bricolage Grotesque",system-ui,sans-serif;--body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--w:1000px}
+html,body{background:var(--bg)}
+body{font-size:17px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.025em;line-height:1.05}
+h1{font-weight:800;letter-spacing:-.03em}
+:focus-visible{outline:3px solid var(--blue)}
+header{background:rgba(238,240,244,.92)}
+.bar{border-bottom:0}
+.logo{font:800 1.25rem var(--disp);letter-spacing:-.03em}
+.logo span{color:var(--blue)}
+.menu-btn{border:1.5px solid var(--ink);border-radius:999px;background:none;font-weight:600;color:var(--ink)}
+nav ul{background:var(--bg)}
+@media(max-width:767px){nav ul{border-bottom:1.5px solid var(--ink)}}
+.back,.hero .wrap>p:first-child a{font-weight:600}
+nav a{color:var(--ink);font-weight:500}
+nav a:hover{color:var(--blue)}
+nav a.cta{background:var(--human);color:var(--ink);border-radius:999px;font-weight:700}
+nav a.cta:hover{background:var(--ink);color:#fff}
+.btn{border:1.5px solid var(--ink);border-radius:999px;background:transparent;font-weight:600}
+.btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.pri:hover{background:var(--blue);border-color:var(--blue)}
+a{color:var(--blue)}
+/* category pages */
+.cat-hero h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:.98}
+.sec-sub{color:var(--mute);font-size:1rem;max-width:56ch}
+.feature video{border:1.5px solid var(--ink);border-radius:16px}
+.row{border:0;border-top:1.5px solid var(--ink);border-radius:0;background:none;box-shadow:none;padding:26px 0}
+.rows{gap:0}
+.rows .row:last-child{border-bottom:1.5px solid var(--ink)}
+.thumb{border:1.5px solid var(--ink);border-radius:14px}
+.row h3{font-size:1.6rem}
+.row h3 a:hover{color:var(--blue)}
+.tag{background:var(--blue-l);color:var(--blue-d);font-weight:600}
+.row small,.cbody small{color:var(--mute)}
+.proof a{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+/* case studies */
+.hero{text-align:left}
+dl.meta{background:#fff;border:1.5px solid var(--ink);border-radius:16px}
+.results>div{background:#fff;border:1.5px solid var(--ink);border-top:6px solid var(--blue);border-radius:14px}
+.results b{color:var(--ink);font-weight:800}
+.case h2{font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.03em}
+.case h3{font-size:1.3rem}
+.shot{background:var(--panel);border:1.5px solid var(--line);border-radius:16px}
+.case figure>img,figure.chart img{border:1.5px solid var(--ink)}
+.callout{background:var(--blue-l);border-left:5px solid var(--blue);color:var(--ink)}
+.callout strong{color:var(--blue-d)}
+.table-wrap{border:1.5px solid var(--ink);background:#fff}
+.table-wrap th{background:var(--panel);color:var(--ink)}
+.ai-card,.chat-mock{background:#fff;border:1.5px solid var(--ink)}
+.chat-mock .user{background:var(--blue-l);border-color:var(--blue)}
+.case pre.prompt{background:#fff;border:1.5px solid var(--ink);border-left:6px solid var(--blue)}
+.case code{background:var(--panel)}
+.case iframe,.demo-embed,.demo-video{border:1.5px solid var(--ink)}
+footer{color:var(--mute)}
